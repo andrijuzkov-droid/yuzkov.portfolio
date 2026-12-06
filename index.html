@@ -3,326 +3,703 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Портфоліо — Ім'я Прізвище</title>
-<meta name="description" content="Портфоліо курсанта: сертифікати, TryHackMe, Hack The Box, Cisco Networking Academy.">
+<title>Юзьков Андрій — портфоліо курсанта</title>
+<meta name="description" content="Портфоліо курсанта ХНУВС: Hack The Box — машини, челенджі, сертифікати HTB Academy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-<!--
-  ============================================================
-  ЯК ЗАМІНИТИ ДАНІ (Ctrl+H у будь-якому редакторі):
-    Ім'я Прізвище          → твоє ім'я (у заголовку <title> і в шапці)
-    ІМ'Я ПРІЗВИЩЕ          → ПІБ повністю
-    ННІ4-24-302кб          → твоя група
-    @nickname              → нікнейм на TryHackMe
-    посилання в href="..." → твої профілі
-  ============================================================
--->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root{
-  --bg:#EDF0F4; --surface:#FFFFFF; --fg:#121C2A; --muted:#52606F;
-  --line:#D3DAE3; --accent:#1C4FD8; --accent-fg:#FFFFFF; --accent-soft:#E1E9FB;
+  --bg:#080C10;
+  --bg-soft:#0B1116;
+  --panel:#0F171E;
+  --panel-2:#131E26;
+  --line:rgba(94,234,212,.13);
+  --line-strong:rgba(94,234,212,.34);
+  --text:#E9F4F6;
+  --muted:#8CA3AD;
+  --accent:#5EEAD4;
+  --accent-2:#38BDF8;
+  --warm:#FBBF24;
+  --radius:16px;
+  --max:1140px;
   --f-display:"Space Grotesk",system-ui,sans-serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E141D; --surface:#151D29; --fg:#E6EBF2; --muted:#9AA7B8;
-    --line:#263243; --accent:#7FA6FF; --accent-fg:#0E141D; --accent-soft:#1B2740;
-    color-scheme:dark;
-  }
-}
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  background:var(--bg); color:var(--fg); font-family:var(--f-body);
-  font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-bottom:48px;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--f-body);font-size:16.5px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(94,234,212,.3);color:#04120f}
+.container{width:min(100% - 40px,var(--max));margin-inline:auto}
 
-header{padding-top:20px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);min-width:0}
-.mono-mark{font-family:var(--f-mono);font-weight:500;font-size:15px;width:40px;height:40px;display:grid;place-items:center;background:var(--fg);color:var(--bg);border-radius:6px;flex:none}
-.brand b{font-family:var(--f-display);font-weight:600;font-size:17px;display:block;line-height:1.2}
-.brand small{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:block}
-nav.primary{display:flex;flex-wrap:wrap;gap:4px}
-nav.primary a,nav.sub a{text-decoration:none;color:var(--fg);font-weight:500;font-size:15px;padding:8px 14px;border-radius:6px;border:1px solid transparent}
-nav.primary a:hover,nav.sub a:hover{background:var(--accent-soft)}
-nav.primary a[aria-current="true"]{background:var(--fg);color:var(--bg)}
-nav.sub{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-nav.sub .lbl{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-right:8px;text-transform:uppercase;letter-spacing:.08em}
-nav.sub a{font-size:14px;padding:6px 12px}
-nav.sub a[aria-current="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-header .rule{border-bottom:1px solid var(--line)}
+/* ---------- фон ---------- */
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(55% 40% at 80% 0%,rgba(56,189,248,.16),transparent 70%),
+    radial-gradient(45% 35% at 5% 10%,rgba(94,234,212,.12),transparent 70%),
+    radial-gradient(60% 50% at 50% 105%,rgba(94,234,212,.10),transparent 70%),
+    var(--bg);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(94,234,212,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(94,234,212,.05) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 15%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 15%,transparent 70%);}
 
-main{padding-top:40px}
-.view[hidden]{display:none}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em}
-h1.page{font-size:clamp(30px,5vw,44px);font-weight:700;margin-bottom:14px}
-h2{font-size:22px;font-weight:600;margin-bottom:14px}
-h3{font-size:18px;font-weight:600;margin-bottom:8px}
-p{margin:0 0 14px;max-width:65ch}
-.lead{font-size:18px;color:var(--muted);max-width:60ch}
+/* ---------- шапка ---------- */
+.site-header{position:sticky;top:0;z-index:60;
+  background:rgba(8,12,16,.78);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(94,234,212,.10);}
+.header-inner{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600}
+.brand-mark{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.5px;
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#04120f;}
+.brand-text b{display:block;font-family:var(--f-display);font-size:15px;line-height:1.2}
+.brand-text span{display:block;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav a{padding:8px 13px;border-radius:8px;font-size:14.5px;color:var(--muted);transition:.2s}
+.nav a:hover,.nav a:focus-visible{color:var(--text);background:rgba(94,234,212,.08)}
+.nav a.cta{color:#04120f;font-weight:600;background:var(--accent);margin-left:6px}
+.nav a.cta:hover{background:#7FF0DE;color:#04120f}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:11px;cursor:pointer;
+  background:rgba(94,234,212,.08);border:1px solid var(--line);color:var(--text)}
+.burger span{display:block;width:19px;height:2px;background:currentColor;margin:4px auto;border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
-.prompt{font-family:var(--f-mono);font-size:14px;color:var(--accent);margin:0 0 18px}
-.prompt span{color:var(--muted)}
-.hero h1{font-size:clamp(34px,6.4vw,64px);font-weight:700;margin-bottom:20px}
-.hero h1 em{font-style:normal;color:var(--accent);display:block}
-.id-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;min-width:0}
-.id-card h2{font-size:15px;font-family:var(--f-mono);font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:16px}
-dl.facts{margin:0}
-dl.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-dl.facts div:first-of-type{border-top:0;padding-top:0}
-dl.facts dt{font-size:13px;color:var(--muted)}
-dl.facts dd{margin:0;font-weight:500;overflow-wrap:anywhere}
-dl.facts dd.m{font-family:var(--f-mono);font-size:14px}
+/* ---------- hero ---------- */
+.hero{padding:clamp(46px,7vw,86px) 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4.5vw,52px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 20px;
+  font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:#9FF3E6;font-weight:500}
+.eyebrow::before{content:"";width:32px;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+h1{margin:0 0 16px;font-family:var(--f-display);font-size:clamp(36px,5.6vw,64px);
+  line-height:1.04;letter-spacing:-.02em;font-weight:700}
+h1 .thin{display:block;font-weight:500;font-size:.62em;letter-spacing:-.01em;color:#CFEDE8;margin-top:6px}
+.subline{margin:0 0 18px;font-size:clamp(16px,1.9vw,19px);font-weight:600;
+  background:linear-gradient(95deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 30px;color:var(--muted);max-width:54ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:11px;
+  font-size:15px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.22s}
+.btn-primary{background:linear-gradient(120deg,var(--accent),#2DD4BF);color:#04120f;
+  box-shadow:0 12px 30px rgba(45,212,191,.22)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(45,212,191,.3)}
+.btn-ghost{background:rgba(94,234,212,.06);border-color:var(--line-strong);color:#DFF7F2}
+.btn-ghost:hover{background:rgba(94,234,212,.13);transform:translateY(-2px)}
 
-.section{margin-top:56px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
-.tile:hover{border-color:var(--accent)}
-.tile .tag{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
-.tile b{font-family:var(--f-display);font-size:20px;font-weight:600}
-.tile span.d{color:var(--muted);font-size:15px}
-.tile .go{margin-top:auto;padding-top:10px;color:var(--accent);font-weight:500;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0;padding:0;list-style:none}
+.stat{padding:15px 14px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(94,234,212,.07),rgba(94,234,212,.02));transition:.25s}
+.stat:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(18px,2.1vw,23px);line-height:1.2}
+.stat span{display:block;margin-top:5px;font-size:12px;color:var(--muted);line-height:1.35}
 
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;background:var(--accent);color:var(--accent-fg);padding:11px 18px;border-radius:6px;border:1px solid var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--accent)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* ---------- термінал ---------- */
+.term{position:relative;border-radius:14px;border:1px solid var(--line-strong);
+  background:linear-gradient(180deg,#0C1419,#0A1014);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(94,234,212,.05) inset;overflow:hidden}
+.term::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 100% 0%,rgba(56,189,248,.10),transparent 60%)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(94,234,212,.10);
+  background:rgba(94,234,212,.03)}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#FF5F57}
+.term-bar i:nth-child(2){background:#FEBC2E}
+.term-bar i:nth-child(3){background:#28C840}
+.term-bar em{margin-left:8px;font-family:var(--f-mono);font-size:11.5px;font-style:normal;color:#7E97A1}
+.term pre{margin:0;padding:20px 18px 24px;font-family:var(--f-mono);font-size:13.4px;line-height:1.85;
+  color:#D8EDEA;white-space:pre-wrap;word-break:break-word}
+.term .p{color:var(--accent)}
+.term .c{color:#6F8A94}
+.term .k{color:var(--warm)}
+.term .v{color:#9AE6FF}
 
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:24px;min-width:0}
-.panel h2{margin-bottom:10px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
-.cols .panel{margin-top:0}
-ul.plain{margin:0;padding-left:20px}
-ul.plain li{margin-bottom:8px;max-width:62ch}
-.handle{font-family:var(--f-mono);font-size:15px;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:5px;overflow-wrap:anywhere}
+/* ---------- секції ---------- */
+section{padding:clamp(50px,6.5vw,78px) 0}
+.section-head{max-width:700px;margin-bottom:34px}
+.kicker{display:inline-block;font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:#8FE9DB;margin-bottom:12px}
+h2{margin:0 0 12px;font-family:var(--f-display);font-size:clamp(26px,3.2vw,36px);
+  line-height:1.15;letter-spacing:-.015em}
+.section-head p{margin:0;color:var(--muted);font-size:15.5px}
+.count{color:var(--accent);font-family:var(--f-mono);font-size:.66em;vertical-align:middle}
 
-.tbl{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-tr:last-child td{border-bottom:0}
-td b{font-weight:600}
+/* ---------- про мене ---------- */
+.about-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(22px,3.5vw,40px);align-items:start}
+.about-copy p{margin:0 0 15px;color:#C2D6DA}
+.about-copy strong{color:#fff;font-weight:600}
+.facts{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,rgba(19,30,38,.9),rgba(11,17,22,.95));overflow:hidden}
+.facts div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:15px 20px;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:0;font-size:14.5px;color:#E3F1F0;font-weight:500}
 
-footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px}
+/* ---------- платформи ---------- */
+.cards-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.p-card{padding:22px;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(94,234,212,.05),rgba(11,17,22,.6));
+  display:flex;flex-direction:column;gap:10px;transition:.25s}
+.p-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.p-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(94,234,212,.22),rgba(56,189,248,.14));color:#B9F5EA}
+.p-card h3{margin:0;font-family:var(--f-display);font-size:17px}
+.p-card p{margin:0;font-size:14px;color:var(--muted)}
+.p-card .tag{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.p-card .go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--accent)}
+.p-card.pending{opacity:.85}
 
+/* ---------- машини / челенджі ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{position:relative;padding:17px 17px 15px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(19,30,38,.9),rgba(10,16,20,.9));transition:.22s;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));opacity:.85}
+.card.ch::before{background:linear-gradient(180deg,var(--warm),#F97316)}
+.card h3{margin:0 0 8px;font-family:var(--f-display);font-size:16px;line-height:1.3;word-break:break-word}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--f-mono);
+  font-size:11.5px;color:var(--muted)}
+.card .rank{color:#CFEFE9}
+.card .xp{color:var(--warm)}
+.card.ch .xp{color:#FCD34D}
+.card .date{display:block;margin-top:9px;font-size:11.5px;color:#708A93}
+.card a.go2{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.card.ch a.go2{color:var(--warm)}
+.card a.go2:hover{text-decoration:underline}
+
+/* ---------- сертифікати ---------- */
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+.cert{padding:21px;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(19,30,38,.85),rgba(10,16,20,.92));transition:.22s}
+.cert:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.cert-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.cert h3{margin:0 0 5px;font-family:var(--f-display);font-size:17px}
+.cert .meta{margin:0;font-size:13.5px;color:var(--muted)}
+.pill{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:rgba(94,234,212,.10);color:var(--accent);border:1px solid rgba(94,234,212,.18)}
+.pill.med{background:rgba(251,191,36,.10);color:var(--warm);border-color:rgba(251,191,36,.2)}
+.pill.wait{background:rgba(148,163,184,.10);color:#A9BCC4;border-color:rgba(148,163,184,.2)}
+.cert .go2{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--accent)}
+.cert .go2:hover{text-decoration:underline}
+.cert.pending{border-style:dashed;opacity:.85}
+.cert-group{margin-top:34px}
+.cert-group:first-of-type{margin-top:0}
+.group-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.group-head h3{margin:0;font-family:var(--f-display);font-size:20px;letter-spacing:-.01em}
+.group-head .count{color:var(--accent);font-family:var(--f-mono);font-size:15px}
+.cert-grid-3{grid-template-columns:repeat(3,1fr)}
+.pill.good{background:rgba(74,222,128,.12);color:#86EFAC;border-color:rgba(74,222,128,.25)}
+.cert .shot{display:block;margin:-4px 0 14px;border-radius:10px;overflow:hidden;border:1px solid var(--line-strong);background:#000}
+.cert .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;opacity:.92;transition:transform .3s,opacity .3s}
+.cert .shot:hover img{transform:scale(1.02);opacity:1}
+
+/* ---------- контакти ---------- */
+.contact-card{padding:clamp(26px,4vw,44px);border-radius:20px;
+  background:
+    radial-gradient(90% 140% at 100% 0%,rgba(56,189,248,.14),transparent 60%),
+    linear-gradient(160deg,rgba(16,28,36,.96),rgba(9,14,18,.96));
+  border:1px solid var(--line-strong)}
+.contact-card h2{margin-bottom:10px}
+.contact-card .kicker{display:block;margin-bottom:16px}
+.contact-card p.lead2{margin:0 0 24px;color:var(--muted);max-width:60ch}
+.email-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.email{font-family:var(--f-mono);font-size:clamp(14px,2.2vw,18px);color:#B9F5EA;
+  background:rgba(94,234,212,.08);border:1px solid var(--line-strong);border-radius:11px;padding:13px 18px;word-break:break-all}
+.copy{background:rgba(94,234,212,.10);border:1px solid var(--line-strong);color:#DFF7F2;
+  border-radius:11px;padding:13px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.copy:hover{background:rgba(94,234,212,.18)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.link-card{display:flex;gap:12px;align-items:center;padding:15px 16px;border-radius:12px;
+  background:rgba(8,12,16,.5);border:1px solid var(--line);transition:.2s}
+.link-card:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgba(8,12,16,.75)}
+.link-card .ico{width:36px;height:36px;flex:none;border-radius:9px;display:grid;place-items:center;
+  background:rgba(94,234,212,.12);color:#B9F5EA}
+.link-card b{display:block;font-size:14px}
+.link-card span{display:block;font-size:12.5px;color:var(--muted);word-break:break-all}
+
+footer{margin-top:30px;padding:28px 0 44px;border-top:1px solid rgba(94,234,212,.10)}
+.footer-inner{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+  color:#75909A;font-size:13px;font-family:var(--f-mono)}
+.to-top:hover{color:#fff}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .term{order:-1}
+  .about-grid{grid-template-columns:1fr}
+  .cards-3{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(3,1fr)}
+  .links{grid-template-columns:repeat(2,1fr)}
+  .cert-grid-3{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:760px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
-  dl.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
-  main{padding-top:28px}
+  .nav{display:none}
+  .nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;
+    align-items:stretch;gap:2px;padding:14px 20px 20px;background:rgba(8,12,16,.99);
+    border-bottom:1px solid var(--line)}
+  .nav.open a.cta{margin-left:0;margin-top:6px;text-align:center}
+  .burger{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr}
+  .cert-grid-3{grid-template-columns:1fr}
+  .links{grid-template-columns:1fr}
+  .facts div{grid-template-columns:1fr;gap:2px}
 }
-@media (prefers-reduced-motion:no-preference){
-  .tile,.btn,nav a{transition:border-color .15s,background .15s,filter .15s}
+@media (max-width:430px){
+  .grid-4{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="bar">
-      <a class="brand" href="#home">
-        <span class="mono-mark" aria-hidden="true">ІП</span>
-        <span><b>Ім'я Прізвище</b><small>ННІ4-24-302кб</small></span>
-      </a>
-      <nav class="primary" aria-label="Основна навігація">
-        <a href="#home" data-group="home">Головна сторінка</a>
-        <a href="#certificates" data-group="certificates">Сертифікати</a>
-        <a href="#sem5" data-group="sem5">5 семестр</a>
-      </nav>
-    </div>
-    <nav class="sub" id="subnav" aria-label="5 семестр" hidden>
-      <span class="lbl">5 семестр</span>
-      <a href="#tryhackme" data-view="tryhackme">TryHackMe</a>
-      <a href="#hackthebox" data-view="hackthebox">Hack The Box</a>
-      <a href="#cisco" data-view="cisco">Cisco</a>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">АЮ</span>
+      <span class="brand-text"><b>Юзьков Андрій</b><span>ХНУВС · кібербезпека</span></span>
+    </a>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Основна навігація">
+      <a href="#about">Про мене</a>
+      <a href="#platforms">Платформи</a>
+      <a href="#machines">Машини</a>
+      <a href="#challenges">Челенджі</a>
+      <a href="#certs">Сертифікати</a>
+      <a class="cta" href="#contact">Контакти</a>
     </nav>
-    <div class="rule" id="rule"></div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- ГОЛОВНА -->
-    <section class="view" id="v-home">
-      <div class="hero">
-        <div>
-          <p class="prompt">курсант@ННІ4-24-302кб<span>:~$</span> whoami</p>
-          <h1>Ім'я <em>Прізвище По&nbsp;батькові</em></h1>
-          <p class="lead">Курсант групи ННІ4-24-302кб. На сайті зібрано результати практичного навчання за 5 семестр: кімнати TryHackMe, профіль Hack The Box та сертифікати Cisco Networking Academy.</p>
-          <div class="actions">
-            <a class="btn" href="#sem5">Матеріали за 5 семестр</a>
-            <a class="btn ghost" href="#certificates">Сертифікати</a>
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Портфоліо курсанта</p>
+        <h1>Юзьков Андрій<span class="thin">Андрійович</span></h1>
+        <p class="subline">Курсант ХНУВС · Кібербезпека та захист інформації</p>
+        <p class="lead">
+          Практикуюся в тестуванні на проникнення на Hack The Box: проходжу машини,
+          розв’язую челенджі та закріплюю теорію на модулях HTB Academy. Тут зібрані
+          результати з посиланнями на офіційні підтвердження.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#machines">
+            Пройдені машини
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">Зв’язатися</a>
+        </div>
+
+        <ul class="stats">
+          <li class="stat"><b>10</b><span>машин HTB<br>pwned</span></li>
+          <li class="stat"><b>10</b><span>челенджів<br>розв’язано</span></li>
+          <li class="stat"><b>20</b><span>сертифікатів<br>6 HTB · 14 Cisco</span></li>
+          <li class="stat"><b>9 165</b><span>XP на<br>Hack The Box</span></li>
+        </ul>
+      </div>
+
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><em>andrey@kali: ~</em></div>
+<pre><span class="p">$</span> whoami
+Юзьков Андрій Андрійович
+
+<span class="p">$</span> <span class="c">_</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРО МЕНЕ ================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">01 — Про мене</span>
+        <h2>Від теорії до реальних машин</h2>
+        <p>Навчаюся за напрямом «Кібербезпека та захист інформації» і паралельно
+           відпрацьовую навички на практичних стендах.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>
+            Навчаюся у Харківському національному університеті внутрішніх справ.
+            Основний інтерес — <strong> offensive security </strong>: розвідка, пошук
+            вразливостей, експлуатація та підвищення привілеїв у Linux і Windows.
+          </p>
+          <p>
+            Практику будую системно: спочатку модулі HTB Academy (основи Linux, Windows,
+            macOS, мережі, аналіз трафіку), далі — машини й челенджі на Hack The Box.
+            Кожен результат має публічне підтвердження, тому його можна перевірити.
+          </p>
+          <p>
+            Окремо цікавлюся мережевою безпекою та аналізом трафіку: розуміти, як
+            атака виглядає в логах, не менш важливо, ніж вміти її провести.
+          </p>
+        </div>
+
+        <dl class="facts reveal">
+          <div><dt>Освіта</dt><dd>ХНУВС — кібербезпека та захист інформації</dd></div>
+          <div><dt>Напрям</dt><dd>Тестування на проникнення, мережева безпека</dd></div>
+          <div><dt>Інструменти</dt><dd>Kali Linux, Nmap, Burp Suite, Wireshark, Python</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПЛАТФОРМИ ================= -->
+  <section id="platforms">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">02 — Платформи</span>
+        <h2>Де я навчаюся</h2>
+        <p>Профілі, за якими можна перевірити прогрес і результати.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="p-card reveal">
+          <div class="p-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
           </div>
-        </div>
-        <aside class="id-card" aria-labelledby="idc">
-          <h2 id="idc">Картка курсанта</h2>
-          <dl class="facts">
-            <div><dt>ПІБ</dt><dd>Прізвище Ім'я По батькові</dd></div>
-            <div><dt>Статус</dt><dd>Курсант</dd></div>
-            <div><dt>Група</dt><dd class="m">ННІ4-24-302кб</dd></div>
-            <div><dt>Поточний етап</dt><dd>5 семестр</dd></div>
-            <div><dt>Платформи</dt><dd>TryHackMe, Hack The Box, Cisco Networking Academy</dd></div>
-          </dl>
-        </aside>
+          <span class="tag">Основна платформа</span>
+          <h3>Hack The Box</h3>
+          <p>Нікнейм <strong>AndreyUzi</strong>: 10 машин, 10 челенджів, 6 модулів Academy.</p>
+          <a class="go" href="https://app.hackthebox.com/users/4327129" target="_blank" rel="noopener">Профіль HTB ↗</a>
+        </article>
+
+        <article class="p-card reveal">
+          <div class="p-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <span class="tag">Практика</span>
+          <h3>TryHackMe</h3>
+          <p>Профіль <strong>andrijuzkov</strong>: кімнати та навчальні шляхи з кібербезпеки.</p>
+          <a class="go" href="https://tryhackme.com/p/andrijuzkov" target="_blank" rel="noopener">Профіль THM ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= МАШИНИ ================= -->
+  <section id="machines">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">03 — Hack The Box</span>
+        <h2>Пройдені машини <span class="count">10</span></h2>
+        <p>Кожна картка веде на офіційну сторінку досягнення з датою та місцем у рейтингу.</p>
       </div>
 
-      <div class="section">
-        <h2>Про мене</h2>
-        <p>Мене звати Прізвище Ім'я По батькові, я курсант групи ННІ4-24-302кб. Навчаюся за напрямом кібербезпеки і крок за кроком переходжу від теорії до практики: проходжу кімнати на TryHackMe, тренуюся на Hack The Box та здобуваю сертифікати Cisco Networking Academy.</p>
-        <div class="cols">
-          <div class="panel"><h3>Навчання</h3><p>Курсант групи ННІ4-24-302кб, 5 семестр. Основний напрям: кібербезпека та захист інформації.</p></div>
-          <div class="panel"><h3>Особисті якості</h3><p>Відповідальність, цілеспрямованість і наполегливість у навчанні. Прагну постійно вдосконалювати свої знання та навички.</p></div>
-          <div class="panel"><h3>Навички</h3><p>Аналітичне мислення, уважність до деталей, швидке засвоєння нової інформації. Працюю в команді й самостійно виконую індивідуальні завдання.</p></div>
+      <div class="grid-4">
+        <article class="card reveal"><h3>Connected</h3><div class="meta"><span class="rank">#13 483</span><span class="xp">585 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/906" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Enigma</h3><div class="meta"><span class="rank">#10 500</span><span class="xp">585 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/915" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Paperwork</h3><div class="meta"><span class="rank">#8 218</span><span class="xp">585 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/921" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Cohort</h3><div class="meta"><span class="rank">#8 512</span><span class="xp">585 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/933" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Management</h3><div class="meta"><span class="rank">#5 435</span><span class="xp">585 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/981" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Touch</h3><div class="meta"><span class="rank">#6 856</span><span class="xp">585 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/987" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Bedside</h3><div class="meta"><span class="rank">#5 282</span><span class="xp">650 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/927" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Stream</h3><div class="meta"><span class="rank">#3 816</span><span class="xp">845 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/990" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>Layover</h3><div class="meta"><span class="rank">#4 719</span><span class="xp">845 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/984" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card reveal"><h3>DutyBound</h3><div class="meta"><span class="rank">#3 466</span><span class="xp">845 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/machine/4327129/999" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЧЕЛЕНДЖІ ================= -->
+  <section id="challenges">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">04 — Hack The Box</span>
+        <h2>Розв’язані челенджі <span class="count">10</span></h2>
+        <p>Окремі завдання поза машинами: реверс, pwn, веб і крипто.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card ch reveal"><h3>Lucky Dice</h3><div class="meta"><span class="rank">#3 122</span><span class="xp">130 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/1180" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>Not Posixtive</h3><div class="meta"><span class="rank">#966</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/952" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>SokobanHTB</h3><div class="meta"><span class="rank">#703</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/1036" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>Last Call</h3><div class="meta"><span class="rank">#649</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/1851" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>Execute</h3><div class="meta"><span class="rank">#2 566</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/640" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>r0bob1rd</h3><div class="meta"><span class="rank">#1 734</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/837" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>Restaurant</h3><div class="meta"><span class="rank">#4 608</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/200" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>NoRadar</h3><div class="meta"><span class="rank">#864</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/452" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>Broken Shell</h3><div class="meta"><span class="rank">#1 449</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/883" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+        <article class="card ch reveal"><h3>Forklifts R Us</h3><div class="meta"><span class="rank">#755</span><span class="xp">260 XP</span></div><span class="date">05.12.2026</span><a class="go2" href="https://labs.hackthebox.com/achievement/challenge/4327129/1293" target="_blank" rel="noopener">Підтвердження ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= СЕРТИФІКАТИ ================= -->
+  <section id="certs">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">05 — Сертифікати</span>
+        <h2>Сертифікати</h2>
+        <p>Окремо за платформами: завершені модулі HTB Academy та сертифікати
+           Cisco Networking Academy.</p>
+      </div>
+
+      <div class="cert-group reveal">
+        <div class="group-head">
+          <h3>Hack The Box Academy</h3>
+          <span class="count">6</span>
+        </div>
+        <div class="cert-grid">
+        <article class="cert reveal">
+          <div class="cert-top"><span class="pill">Fundamental</span><span class="pill wait">2/2</span></div>
+          <h3>Setting Up</h3>
+          <p class="meta">HTB Academy · 05.12.2026</p>
+          <a class="go2" href="https://academy.hackthebox.com/achievement/1737931/87" target="_blank" rel="noopener">Сертифікат ↗</a>
+        </article>
+
+        <article class="cert reveal">
+          <div class="cert-top"><span class="pill">Fundamental</span><span class="pill wait">26/26</span></div>
+          <h3>Linux Fundamentals</h3>
+          <p class="meta">HTB Academy · 04.12.2026</p>
+          <a class="go2" href="https://academy.hackthebox.com/achievement/1737931/18" target="_blank" rel="noopener">Сертифікат ↗</a>
+        </article>
+
+        <article class="cert reveal">
+          <div class="cert-top"><span class="pill">Fundamental</span><span class="pill wait">24/24</span></div>
+          <h3>Windows Fundamentals</h3>
+          <p class="meta">HTB Academy · 05.12.2026</p>
+          <a class="go2" href="https://academy.hackthebox.com/achievement/1737931/49" target="_blank" rel="noopener">Сертифікат ↗</a>
+        </article>
+
+        <article class="cert reveal">
+          <div class="cert-top"><span class="pill">Fundamental</span><span class="pill wait">15/15</span></div>
+          <h3>MacOS Fundamentals</h3>
+          <p class="meta">HTB Academy · 05.12.2026</p>
+          <a class="go2" href="https://academy.hackthebox.com/achievement/1737931/157" target="_blank" rel="noopener">Сертифікат ↗</a>
+        </article>
+
+        <article class="cert reveal">
+          <div class="cert-top"><span class="pill">Fundamental</span><span class="pill wait">4/4</span></div>
+          <h3>Introduction to Networking</h3>
+          <p class="meta">HTB Academy · 05.12.2026</p>
+          <a class="go2" href="https://academy.hackthebox.com/achievement/1737931/34" target="_blank" rel="noopener">Сертифікат ↗</a>
+        </article>
+
+        <article class="cert reveal">
+          <div class="cert-top"><span class="pill med">Medium</span><span class="pill wait">55/55</span></div>
+          <h3>Intro to Network Traffic Analysis</h3>
+          <p class="meta">HTB Academy · 05.12.2026</p>
+          <a class="go2" href="https://academy.hackthebox.com/achievement/1737931/81" target="_blank" rel="noopener">Сертифікат ↗</a>
+        </article>
+
         </div>
       </div>
 
-      <div class="section">
-        <h2>Профілі на платформах</h2>
-        <div class="grid3">
-          <a class="tile" href="#tryhackme"><span class="tag">Практика</span><b>TryHackMe</b><span class="d">Пройдені кімнати та навчальні шляхи з кібербезпеки.</span><span class="go">Відкрити розділ →</span></a>
-          <a class="tile" href="#hackthebox"><span class="tag">Практика</span><b>Hack The Box</b><span class="d">Профіль учасника, машини та завдання.</span><span class="go">Відкрити розділ →</span></a>
-          <a class="tile" href="#cisco"><span class="tag">Сертифікати</span><b>Cisco</b><span class="d">Бейджі та сертифікати Networking Academy за 5 семестр.</span><span class="go">Відкрити розділ →</span></a>
+      <div class="cert-group reveal">
+        <div class="group-head">
+          <h3>Cisco Networking Academy</h3>
+          <span class="count">14</span>
+        </div>
+        <div class="cert-grid cert-grid-3">
+          <!-- CISCO_CARDS_START -->
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Introduction to Cybersecurity</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/introduction-to-cybersecurity.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Networking Basics</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/networking-basics.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Networking Devices and Initial Configuration</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/networking-devices-and-initial-configuration.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Network Addressing and Basic Troubleshooting</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/network-addressing-and-basic-troubleshooting.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Network Support and Security</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/network-support-and-security.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Network Defense</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/network-defense.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Cyber Threat Management</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/cyber-threat-management.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Endpoint Security</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/endpoint-security.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Introduction to IoT and Digital Transformation</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/introduction-to-iot-and-digital-transformation.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Getting Started with Cisco Packet Tracer</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/getting-started-with-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Exploring Networking with Cisco Packet Tracer</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/exploring-networking-with-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Exploring Internet of Things with Cisco Packet Tracer</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/exploring-iot-with-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Computer Hardware Basics</h3>
+            <p class="meta">Cisco Networking Academy · 05.12.2026</p>
+            <a class="go2" href="certs/computer-hardware-basics.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+          <article class="cert reveal">
+            <div class="cert-top"><span class="pill">NetAcad</span><span class="pill wait">PDF</span></div>
+            <h3>Operating Systems Basics</h3>
+            <p class="meta">Cisco Networking Academy · 06.12.2026</p>
+            <a class="go2" href="certs/operating-systems-basics.pdf" target="_blank" rel="noopener">Відкрити сертифікат ↗</a>
+          </article>
+
+          <article class="cert reveal">
+            <a class="shot" href="certs/ethical-hacker-exam.png" target="_blank" rel="noopener">
+              <img src="certs/ethical-hacker-exam.png" alt="Результат фінального іспиту Ethical Hacker: 92%" loading="lazy">
+            </a>
+            <div class="cert-top"><span class="pill good">Іспит 92%</span><span class="pill wait">очікується</span></div>
+            <h3>Ethical Hacker</h3>
+            <p class="meta">Cisco Networking Academy · іспит складено</p>
+            <a class="go2" href="certs/ethical-hacker-exam.png" target="_blank" rel="noopener">Відкрити результат ↗</a>
+          </article>
+          <!-- CISCO_CARDS_END -->
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- СЕРТИФІКАТИ -->
-    <section class="view" id="v-certificates" hidden>
-      <p class="eyebrow">Сертифікати</p>
-      <h1 class="page">Сертифікати за 5 семестр</h1>
-      <p class="lead">Підтвердження пройденого навчання і місця, де їх можна перевірити.</p>
-      <div class="section" style="margin-top:28px">
-        <div class="tbl">
-          <table>
-            <thead><tr><th>Платформа</th><th>Що підтверджує</th><th>Посилання</th></tr></thead>
-            <tbody>
-              <tr><td><b>Cisco Networking Academy</b></td><td>Бейджі та сертифікати про завершення курсів</td><td><a href="https://www.netacad.com/profile?tab=badges" target="_blank" rel="noopener">Бейджі в профілі</a></td></tr>
-              <tr><td><b>TryHackMe</b></td><td>Пройдені кімнати та навчальні шляхи</td><td><a href="https://tryhackme.com/p/@nickname?roomsTab=completed-rooms" target="_blank" rel="noopener">Пройдені кімнати</a></td></tr>
-              <tr><td><b>Hack The Box</b></td><td>Результати та активність учасника</td><td><a href="https://profile.hackthebox.com/" target="_blank" rel="noopener">Профіль HTB</a></td></tr>
-            </tbody>
-          </table>
+  <!-- ================= КОНТАКТИ ================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <span class="kicker">06 — Контакти</span>
+
+        <div class="email-row">
+          <a class="email" href="mailto:andrijuzkov@gmail.com">andrijuzkov@gmail.com</a>
+          <button class="copy" type="button" id="copyBtn" data-email="andrijuzkov@gmail.com">Копіювати адресу</button>
+        </div>
+
+        <div class="links">
+          <a class="link-card" href="https://app.hackthebox.com/users/4327129" target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/></svg></span>
+            <div><b>Hack The Box</b><span>AndreyUzi · профіль</span></div>
+          </a>
+          <a class="link-card" href="https://tryhackme.com/p/andrijuzkov" target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>TryHackMe</b><span>andrijuzkov · профіль</span></div>
+          </a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <!-- 5 СЕМЕСТР -->
-    <section class="view" id="v-sem5" hidden>
-      <p class="eyebrow">Навчальний період</p>
-      <h1 class="page">5 семестр</h1>
-      <p class="lead">Практична робота за семестр поділена на три напрями.</p>
-      <div class="section" style="margin-top:28px">
-        <div class="grid3">
-          <a class="tile" href="#tryhackme"><span class="tag">Практика</span><b>TryHackMe</b><span class="d">Пройдені кімнати у браузерних лабораторіях.</span><span class="go">Перейти →</span></a>
-          <a class="tile" href="#hackthebox"><span class="tag">Практика</span><b>Hack The Box</b><span class="d">Профіль на платформі для тренування пентесту.</span><span class="go">Перейти →</span></a>
-          <a class="tile" href="#cisco"><span class="tag">Сертифікати</span><b>Cisco</b><span class="d">Бейджі курсів Networking Academy.</span><span class="go">Перейти →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRYHACKME -->
-    <section class="view" id="v-tryhackme" hidden>
-      <p class="eyebrow">5 семестр · Практика</p>
-      <h1 class="page">TryHackMe</h1>
-      <p class="lead">Навчальна платформа, де теорію з кібербезпеки закріплюють у лабораторіях прямо в браузері.</p>
-      <div class="panel">
-        <h2>Профіль курсанта</h2>
-        <p>Нікнейм на платформі: <span class="handle">@nickname</span></p>
-        <p>Список усіх кімнат, пройдених за семестр, відкривається на вкладці «Completed rooms» у профілі.</p>
-        <div class="actions" style="margin-top:8px">
-          <a class="btn" href="https://tryhackme.com/p/@nickname?roomsTab=completed-rooms" target="_blank" rel="noopener">Пройдені кімнати ↗</a>
-          <a class="btn ghost" href="https://tryhackme.com/p/@nickname" target="_blank" rel="noopener">Профіль ↗</a>
-        </div>
-      </div>
-      <div class="cols">
-        <div class="panel"><h2>Що це за платформа</h2><p>Кімната (room) містить теорію, завдання та віртуальну машину. Кімнати складаються в навчальні шляхи за темами: мережі, веб-безпека, Linux, аналіз інцидентів.</p></div>
-        <div class="panel"><h2>Що показує профіль</h2><ul class="plain"><li>кількість пройдених кімнат</li><li>отримані бейджі</li><li>рівень і ранг на платформі</li></ul></div>
-      </div>
-    </section>
-
-    <!-- HACK THE BOX -->
-    <section class="view" id="v-hackthebox" hidden>
-      <p class="eyebrow">5 семестр · Практика</p>
-      <h1 class="page">Hack The Box</h1>
-      <p class="lead">Платформа для тренування практичних навичок пентесту на віртуальних машинах і завданнях різної складності.</p>
-      <div class="panel">
-        <h2>Профіль курсанта</h2>
-        <p>Публічна сторінка учасника показує ранг, зароблені очки та результати виконаних завдань.</p>
-        <div class="actions" style="margin-top:8px">
-          <a class="btn" href="https://profile.hackthebox.com/" target="_blank" rel="noopener">Профіль Hack The Box ↗</a>
-        </div>
-      </div>
-      <div class="cols">
-        <div class="panel"><h2>Що це за платформа</h2><p>Учасники беруть віртуальні машини (Machines) та окремі завдання (Challenges), шукають вразливості й здають прапори (flags) для підтвердження результату.</p></div>
-        <div class="panel"><h2>Що показує профіль</h2><ul class="plain"><li>ранг і прогрес на платформі</li><li>зламані машини</li><li>розв'язані челенджі</li></ul></div>
-      </div>
-    </section>
-
-    <!-- CISCO -->
-    <section class="view" id="v-cisco" hidden>
-      <p class="eyebrow">5 семестр · Сертифікати</p>
-      <h1 class="page">Cisco</h1>
-      <p class="lead">Бейджі та сертифікати про завершення курсів Cisco Networking Academy (NetAcad) за 5 семестр.</p>
-      <div class="panel">
-        <h2>Бейджі в профілі NetAcad</h2>
-        <p>Усі отримані бейджі зібрані у вкладці «Badges» особистого профілю. Для відкриття сторінки потрібен вхід в обліковий запис NetAcad.</p>
-        <div class="actions" style="margin-top:8px">
-          <a class="btn" href="https://www.netacad.com/profile?tab=badges" target="_blank" rel="noopener">Відкрити бейджі ↗</a>
-        </div>
-      </div>
-      <div class="cols">
-        <div class="panel"><h2>Про Networking Academy</h2><p>Освітня програма Cisco з мережевих технологій і кібербезпеки. За успішне проходження курсу видається цифровий бейдж із підтвердженням навичок.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>Прізвище Ім'я По батькові</span>
-    <span>ННІ4-24-302кб</span>
-    <span>5 семестр</span>
-  </footer>
-</div>
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Юзьков Андрій Андрійович</span>
+    <span>ХНУВС · Кібербезпека та захист інформації</span>
+    <a class="to-top" href="#top">Догори ↑</a>
+  </div>
+</footer>
 
 <script>
-(function () {
-  var views = ['home', 'certificates', 'sem5', 'tryhackme', 'hackthebox', 'cisco'];
-  var subViews = ['sem5', 'tryhackme', 'hackthebox', 'cisco'];
-  var sub = document.getElementById('subnav');
-  var rule = document.getElementById('rule');
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  function route() {
-    var h = (location.hash || '').replace('#', '');
-    if (views.indexOf(h) === -1) h = 'home';
+  const burger = document.querySelector('.burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
 
-    views.forEach(function (v) {
-      document.getElementById('v-' + v).hidden = (v !== h);
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', async () => {
+    const email = btn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      btn.textContent = 'Скопійовано ✓';
+    } catch (err) {
+      btn.textContent = email;
+    }
+    setTimeout(() => { btn.textContent = 'Копіювати адресу'; }, 2000);
+  });
+
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    items.forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 55 + 'ms';
+      io.observe(el);
     });
-
-    var group = subViews.indexOf(h) !== -1 ? 'sem5' : h;
-    document.querySelectorAll('nav.primary a').forEach(function (a) {
-      a.setAttribute('aria-current', a.getAttribute('data-group') === group ? 'true' : 'false');
-    });
-
-    var showSub = subViews.indexOf(h) !== -1;
-    sub.hidden = !showSub;
-    rule.hidden = showSub;
-    sub.querySelectorAll('a').forEach(function (a) {
-      a.setAttribute('aria-current', a.getAttribute('data-view') === h ? 'true' : 'false');
-    });
-
-    window.scrollTo(0, 0);
+  } else {
+    items.forEach((el) => el.classList.add('in'));
   }
-
-  window.addEventListener('hashchange', route);
-  route();
-})();
 </script>
 </body>
 </html>
